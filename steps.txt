@@ -1,0 +1,56 @@
+PostgreSQL Setup Guide (Ubuntu)
+
+This guide explains how to install and configure PostgreSQL on Ubuntu and create a database named nikdb.
+
+1.Update System Packages
+sudo apt update
+
+2.Install PostgreSQL
+sudo apt install postgresql postgresql-contrib
+
+3.Verify installation:
+psql --version
+
+4.Start PostgreSQL Service
+    Start the service:
+sudo systemctl start postgresql
+
+5.Enable auto start on boot:
+sudo systemctl enable postgresql
+
+6.Check service status:
+sudo systemctl status postgresql
+
+You should see:
+active (running) or active (exited)
+
+7.Open PostgreSQL Shell
+sudo -u postgres psql
+
+8.Create a New User
+Inside the PostgreSQL shell:
+
+CREATE USER nikhil WITH PASSWORD 'your_password';
+ALTER USER nikhil CREATEDB;
+
+9.Create Database
+CREATE DATABASE nikdb OWNER nikhil;
+
+10.Exit PostgreSQL
+\q
+
+11.Connect to Database as Your User
+psql -U nikhil -d nikdb -h localhost
+
+Enter your password when prompted.
+If successful, you will see:
+nikdb=>
+
+
+Setup Complete
+You now have:
+PostgreSQL installed
+Service running
+User created
+Database nikdb created
+Connected successfully
